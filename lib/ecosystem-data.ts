@@ -23,9 +23,9 @@ function resolveSummary(code: string, fallback: string): string {
 
 export const STARTER_APP_NAMES = [
   "Quotation & Invoicing Management",
+  "Startup Expense & Management Accounts",
   "Office Management",
-  "Financial Management",
-  "Consulting & Professional Services",
+  "HR & Workforce Management",
   "Digital Documentation",
 ]
 
