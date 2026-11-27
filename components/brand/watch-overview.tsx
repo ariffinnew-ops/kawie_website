@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { Play, X } from "lucide-react"
 
-const YOUTUBE_VIDEO_ID = "ISrwY8S53WQ"
+const YOUTUBE_VIDEO_ID = "ejRJRZWDu9E"
 const EMBED_SRC = `https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`
 
 export function WatchOverview() {
@@ -47,7 +47,7 @@ export function WatchOverview() {
           >
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <h2 id="overview-title" className="font-heading text-[15px] font-bold text-white">
-                UEOS platform overview
+                UEOS Operations Suite overview
               </h2>
               <button
                 type="button"
@@ -61,7 +61,7 @@ export function WatchOverview() {
             <div className="relative aspect-video w-full bg-black">
               <iframe
                 src={EMBED_SRC}
-                title="UEOS platform overview video"
+                title="UEOS Operations Suite overview"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 className="absolute inset-0 h-full w-full border-0"
