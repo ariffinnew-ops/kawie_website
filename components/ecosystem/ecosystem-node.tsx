@@ -1,6 +1,7 @@
 "use client"
 
 import { getNodeTypeMeta, isStarterBundleCode, sizeForNodeType, type EcosystemNode as EcosystemNodeType } from "@/lib/ecosystem-data"
+import { CATEGORY_COLORS } from "@/lib/apps-data"
 
 interface EcosystemNodeProps {
   node: EcosystemNodeType
@@ -8,6 +9,7 @@ interface EcosystemNodeProps {
   highlighted?: boolean
   hubGlow?: boolean
   starterHighlight?: boolean
+  domainColor?: string
   onHover?: (code: string) => void
   onLeave?: () => void
   onSelect?: (node: EcosystemNodeType) => void
@@ -19,6 +21,7 @@ export default function EcosystemNode({
   highlighted = false,
   hubGlow = false,
   starterHighlight = false,
+  domainColor,
   onHover,
   onLeave,
   onSelect,
@@ -29,29 +32,26 @@ export default function EcosystemNode({
   const inStarter = isStarterBundleCode(node.code)
   const showStarterRing = starterHighlight && inStarter
   const size = sizeForNodeType(node.nodeType)
+  const color = domainColor ?? CATEGORY_COLORS["Business Systems"] ?? "#19c3b0"
 
   return (
     <button
       type="button"
-      aria-label={`${node.code} ${node.name}`}
+      aria-label={`${node.name}. ${node.summary}`}
       onMouseEnter={() => onHover?.(node.code)}
       onMouseLeave={() => onLeave?.()}
       onFocus={() => onHover?.(node.code)}
       onBlur={() => onLeave?.()}
       onClick={() => onSelect?.(node)}
       className={[
-        "absolute z-[2] flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border bg-[var(--c-surface)] p-1.5 text-left shadow-md outline-none transition-[opacity,box-shadow,transform,border-color] duration-200",
-        meta.borderClass,
-        isCore ? meta.glowClass : "",
-        highlighted ? "z-[3] scale-[1.03] ring-2 ring-[var(--c-accent)]/50 shadow-lg" : "",
-        hubGlow && !highlighted
-          ? "z-[3] ring-2 ring-[var(--c-accent)]/60 shadow-[0_0_22px_hsl(173_65%_50%/0.55)]"
-          : "",
-        showStarterRing
-          ? "ring-2 ring-amber-400/80 shadow-[0_0_20px_hsl(38_90%_50%/0.35),0_0_28px_hsl(173_58%_39%/0.25)]"
-          : "",
-        dimmed ? "opacity-[0.3]" : "opacity-100",
-        "focus-visible:ring-2 focus-visible:ring-[var(--c-accent)]/60",
+        "absolute z-[2] flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[14px] border bg-[#081f27] p-1.5 text-left outline-none",
+        "motion-safe:transition-[opacity,box-shadow,transform,border-color] motion-safe:duration-200",
+        isCore ? "shadow-[0_0_22px_rgba(25,195,176,0.35)]" : "",
+        highlighted ? "z-[3] motion-safe:scale-[1.03] ring-2 ring-[#19c3b0]/60" : "",
+        hubGlow && !highlighted ? "z-[3] ring-2 ring-[#19c3b0]/70 shadow-[0_0_22px_rgba(25,195,176,0.55)]" : "",
+        showStarterRing ? "ring-2 ring-[#19c3b0]/80 shadow-[0_0_20px_rgba(25,195,176,0.4)]" : "",
+        dimmed ? "opacity-[0.28]" : "opacity-100",
+        "focus-visible:ring-2 focus-visible:ring-[#3ed6c3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06141a]",
       ]
         .filter(Boolean)
         .join(" ")}
@@ -60,10 +60,13 @@ export default function EcosystemNode({
         top: node.y,
         width: node.w ?? size.w,
         height: node.h ?? size.h,
+        borderColor: highlighted || hubGlow ? "#19c3b0" : `${color}cc`,
+        boxShadow: highlighted || hubGlow || isCore ? undefined : `0 8px 24px -12px ${color}88`,
       }}
     >
-      <span className="absolute right-1.5 top-1.5 flex items-center gap-1" title="Online">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+      <span className="absolute right-1.5 top-1.5 flex items-center gap-1">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)] motion-reduce:shadow-none" />
+        <span className="sr-only">Online</span>
       </span>
 
       {inStarter && (
@@ -73,8 +76,8 @@ export default function EcosystemNode({
       )}
 
       {isCombo && (
-        <span className="mb-0.5 inline-flex w-fit items-center gap-0.5 rounded border border-amber-400/40 bg-amber-500/10 px-1 py-px text-[7.5px] font-bold uppercase tracking-wide text-amber-300">
-          <span aria-hidden>🏆</span> Combo
+        <span className="mb-0.5 inline-flex w-fit items-center gap-0.5 rounded border border-white/22 bg-white/5 px-1 py-px font-body text-[7.5px] font-bold uppercase tracking-wide text-amber-brand">
+          Combo
         </span>
       )}
 
@@ -83,21 +86,22 @@ export default function EcosystemNode({
           {node.glyph}
         </span>
         <div className="min-w-0 flex-1 pr-2">
-          <p className="text-[8px] font-semibold uppercase tracking-wide text-[var(--c-muted)]">
+          <p className="font-body text-[8px] font-semibold uppercase tracking-wide text-ink-muted">
             {node.code}
           </p>
           <p
-            className={`line-clamp-2 font-semibold leading-tight text-[var(--c-ink)] ${
+            className={`line-clamp-2 font-heading font-bold leading-tight text-white ${
               isCore ? "text-[12px]" : "text-[10px]"
             }`}
           >
             {node.name}
           </p>
-          <p className="mt-0.5 line-clamp-1 text-[9px] leading-snug text-[var(--c-muted)]">
+          <p className="mt-0.5 line-clamp-1 font-body text-[9px] leading-snug text-muted-foreground">
             {node.summary}
           </p>
         </div>
       </div>
+      <span className="sr-only">{meta.label}</span>
     </button>
   )
 }

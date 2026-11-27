@@ -17,6 +17,10 @@ export function normalizeEcosystemCode(code: string): string {
 
 const APPS_BY_CODE = new Map(APPS.map((app) => [normalizeEcosystemCode(app.code), app]))
 
+export function getAppByNodeCode(code: string) {
+  return APPS_BY_CODE.get(normalizeEcosystemCode(code)) ?? null
+}
+
 function resolveSummary(code: string, fallback: string): string {
   return APPS_BY_CODE.get(normalizeEcosystemCode(code))?.description ?? fallback
 }

@@ -12,3 +12,7 @@ export const COMPANY_ADDRESS_LINES = [
 ] as const
 
 export const COMPANY_ADDRESS_SINGLE_LINE = COMPANY_ADDRESS_LINES.join(" ")
+
+export const WHATSAPP_E164 = "60177343473"
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_E164}`
+export const WHATSAPP_DISPLAY = "+6017 734 3473"

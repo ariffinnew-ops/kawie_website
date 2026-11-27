@@ -28,11 +28,11 @@ export function ContactCards() {
       {contactCards.map((card) => {
         const Icon = card.icon
         const content = (
-          <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[rgba(14,158,134,0.08)] text-primary-dim">
+          <div className="kd-card h-full p-6">
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[rgba(25,195,176,0.14)] text-teal-text">
               <Icon size={20} strokeWidth={2} aria-hidden />
             </div>
-            <h3 className="mb-1 font-heading text-base font-bold text-foreground">{card.title}</h3>
+            <h3 className="mb-1 font-heading text-base font-bold text-white">{card.title}</h3>
             <p className="mb-3 font-body text-sm leading-relaxed text-muted-foreground">
               {card.description}
             </p>
@@ -42,7 +42,7 @@ export function ContactCards() {
                   <li key={email}>
                     <a
                       href={`mailto:${email}`}
-                      className="break-all font-body text-[15px] font-medium text-primary-dim transition-colors hover:text-foreground"
+                      className="break-all font-body text-[15px] font-medium text-teal-text transition-colors hover:text-white"
                     >
                       {email}
                     </a>
@@ -50,7 +50,7 @@ export function ContactCards() {
                 ))}
               </ul>
             ) : "addressLines" in card && card.addressLines ? (
-              <address className="font-body text-[15px] font-medium not-italic leading-relaxed text-foreground/80">
+              <address className="font-body text-[15px] font-medium not-italic leading-relaxed text-muted-foreground">
                 {card.addressLines.map((line) => (
                   <span key={line} className="block">
                     {line}
@@ -61,9 +61,10 @@ export function ContactCards() {
           </div>
         )
 
-        if ("href" in card && card.href) {
+        const href = "href" in card ? card.href : null
+        if (typeof href === "string" && href) {
           return (
-            <Link key={card.title} href={card.href} className="block">
+            <Link key={card.title} href={href} className="block">
               {content}
             </Link>
           )

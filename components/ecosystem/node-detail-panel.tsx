@@ -1,8 +1,10 @@
 "use client"
 
 import { useEffect, useId, useRef } from "react"
+import Link from "next/link"
 import { X } from "lucide-react"
 import {
+  getAppByNodeCode,
   getNodeTypeMeta,
   getRelationshipLists,
   isStarterBundleCode,
@@ -63,6 +65,7 @@ export default function NodeDetailPanel({ node, onClose }: NodeDetailPanelProps)
   const meta = getNodeTypeMeta(node.nodeType)
   const { feedsInto, feedsFrom } = getRelationshipLists(node)
   const inStarter = isStarterBundleCode(node.code)
+  const app = getAppByNodeCode(node.code)
 
   return (
     <div
@@ -75,7 +78,7 @@ export default function NodeDetailPanel({ node, onClose }: NodeDetailPanelProps)
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-xl border border-[var(--c-line)] border-t-2 border-t-[var(--c-accent)] bg-[var(--c-bg2)] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-[16px] border border-white/22 border-t-2 border-t-[#19c3b0] bg-[#081f27] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--c-line)] p-5">
@@ -99,11 +102,11 @@ export default function NodeDetailPanel({ node, onClose }: NodeDetailPanelProps)
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-medium uppercase tracking-wide text-emerald-400">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
                   Online
                 </span>
               </div>
-              <h2 id={titleId} className="mt-1 text-[16px] font-semibold tracking-tight text-[var(--c-ink)]">
+              <h2 id={titleId} className="mt-1 font-heading text-[16px] font-bold tracking-tight text-white">
                 {node.name}
               </h2>
               <p className="mt-0.5 text-[12.5px] text-[var(--c-accent)]/80">{node.summary}</p>
@@ -129,11 +132,19 @@ export default function NodeDetailPanel({ node, onClose }: NodeDetailPanelProps)
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center justify-end border-t border-[var(--c-line)] p-5">
+        <div className="flex shrink-0 items-center justify-end gap-3 border-t border-white/10 p-5">
+          {app ? (
+            <Link
+              href={`/contact?service=demo&app=${app.slug}`}
+              className="rounded-full bg-primary px-4 py-2 font-body text-[12.5px] font-bold text-primary-foreground"
+            >
+              Request demo for this app →
+            </Link>
+          ) : null}
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg px-3.5 py-2 text-[12.5px] text-white/60 transition-colors hover:bg-white/5 hover:text-white/90"
+            className="rounded-lg px-3.5 py-2 font-body text-[12.5px] text-white/60 transition-colors hover:bg-white/5 hover:text-white/90"
           >
             Close
           </button>

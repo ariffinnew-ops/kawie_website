@@ -1,18 +1,19 @@
 import type { Metadata } from 'next'
-import { Inter, Barlow } from 'next/font/google'
+import { Sora, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ViewTracker } from '@/components/view-tracker'
 import './globals.css'
 
-const inter = Inter({
+const sora = Sora({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['700', '800'],
+  variable: '--font-sora',
 })
 
-const barlow = Barlow({
+const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-barlow',
+  variable: '--font-manrope',
 })
 
 export const metadata: Metadata = {
@@ -40,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background" data-scroll-behavior="smooth">
-      <body className={`${inter.variable} ${barlow.variable} font-sans antialiased`}>
+    <html lang="en" className="dark bg-background" data-scroll-behavior="smooth">
+      <body className={`${sora.variable} ${manrope.variable} font-sans antialiased`}>
         {children}
         <ViewTracker />
         {process.env.NODE_ENV === 'production' && <Analytics />}

@@ -1,6 +1,8 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import { X } from "lucide-react"
+import { findAppBySlug } from "@/lib/apps-data"
 
 const serviceOptions = [
   "UEOS Platform Demo",
@@ -12,17 +14,35 @@ const serviceOptions = [
   "General Enquiry",
 ]
 
-type ContactFormProps = {
-  defaultService?: string
+function demoMessage(appName: string) {
+  return `I'd like a demo of ${appName}.`
 }
 
-export function ContactForm({ defaultService }: ContactFormProps) {
+type ContactFormProps = {
+  defaultService?: string
+  defaultAppSlug?: string
+}
+
+export function ContactForm({ defaultService, defaultAppSlug }: ContactFormProps) {
+  const matchedApp = findAppBySlug(defaultAppSlug)
+  const [demoApp, setDemoApp] = useState<string | null>(matchedApp?.title ?? null)
+  const [message, setMessage] = useState(matchedApp ? demoMessage(matchedApp.title) : "")
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
 
   const initialService =
     defaultService && serviceOptions.includes(defaultService) ? defaultService : ""
+
+  function clearDemoApp() {
+    if (demoApp && message === demoMessage(demoApp)) setMessage("")
+    setDemoApp(null)
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href)
+      url.searchParams.delete("app")
+      window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`)
+    }
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -57,6 +77,8 @@ export function ContactForm({ defaultService }: ContactFormProps) {
 
       setSubmitted(true)
       form.reset()
+      setDemoApp(null)
+      setMessage("")
     } catch {
       setError("Network error. Please check your connection or email us directly.")
     } finally {
@@ -65,26 +87,26 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-input bg-white px-4 py-3 font-body text-[15px] text-foreground placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+    "w-full rounded-xl border border-white/22 bg-[#06141a] px-4 py-3 font-body text-[15px] text-white placeholder:text-ink-muted outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/35"
 
-  const labelClass = "font-body text-sm font-medium text-foreground mb-1.5 block"
+  const labelClass = "font-body text-sm font-medium text-white mb-1.5 block"
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
-      <h2 className="mb-1 font-heading text-2xl font-bold text-foreground">Send us a message</h2>
+    <div className="kd-card p-5 sm:p-8">
+      <h2 className="mb-1 font-heading text-2xl font-bold text-white">Send us a message</h2>
       <p className="mb-8 font-body text-base leading-relaxed text-muted-foreground">
         Tell us about your project or training needs. We&apos;ll respond within 24 hours.
       </p>
 
       {submitted ? (
-        <p className="rounded-xl border border-border bg-secondary px-4 py-3 font-body text-[15px] text-foreground">
+        <p className="rounded-xl border border-white/22 bg-[#0c2a33] px-4 py-3 font-body text-[15px] text-white">
           Thank you — your message has been sent. We&apos;ll get back to you within 24 hours. If
           you need to follow up, email{" "}
-          <a href="mailto:admin@kawie-digital.com" className="font-medium text-primary-dim">
+          <a href="mailto:admin@kawie-digital.com" className="font-medium text-teal-text">
             admin@kawie-digital.com
           </a>{" "}
           or{" "}
-          <a href="mailto:inquiry@kawie-digital.com" className="font-medium text-primary-dim">
+          <a href="mailto:inquiry@kawie-digital.com" className="font-medium text-teal-text">
             inquiry@kawie-digital.com
           </a>
           .
@@ -93,12 +115,28 @@ export function ContactForm({ defaultService }: ContactFormProps) {
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {error && (
             <p
-              className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 font-body text-sm text-red-600"
+              className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 font-body text-sm text-red-300"
               role="alert"
             >
               {error}
             </p>
           )}
+
+          {demoApp ? (
+            <div className="flex items-center justify-between gap-3 rounded-full border border-[rgba(25,195,176,0.55)] bg-[rgba(25,195,176,0.14)] px-3.5 py-1.5">
+              <p className="font-body text-[12px] font-bold uppercase tracking-[0.08em] text-teal-text">
+                Demo request: {demoApp}
+              </p>
+              <button
+                type="button"
+                onClick={clearDemoApp}
+                className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-teal-text hover:bg-white/10 hover:text-white"
+                aria-label={`Clear demo request for ${demoApp}`}
+              >
+                <X size={14} />
+              </button>
+            </div>
+          ) : null}
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
@@ -187,6 +225,8 @@ export function ContactForm({ defaultService }: ContactFormProps) {
               name="message"
               required
               rows={5}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               className={`${inputClass} min-h-[120px] resize-y`}
               placeholder="Tell us about your project, timeline, or training requirements..."
             />
@@ -195,7 +235,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="btn-hover inline-flex items-center justify-center rounded-xl bg-primary px-8 py-3.5 font-body text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 font-body text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             {submitting ? "Sending…" : "Send Message →"}
           </button>

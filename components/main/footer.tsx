@@ -1,12 +1,12 @@
+import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { COMPANY_ADDRESS_LINES, COMPANY_EMAILS } from "@/lib/company-contact"
 import { TOTAL_APP_COUNT } from "@/lib/apps-data"
-import { APP_VERSION } from "@/lib/version"
 
 const platformLinks = [
   { label: "UEOS Core Platform", href: "/#ueos" },
-  { label: "Construction PM", href: "/#flagship" },
+  { label: "Construction PM", href: "/contact?service=construction-pm" },
   { label: `Ecosystem — ${TOTAL_APP_COUNT} apps`, href: "/ecosystem" },
 ]
 
@@ -17,10 +17,26 @@ const companyLinks = [
   { label: "Partner Programme", href: "/contact?service=partner-pricing" },
 ]
 
+function FooterLink({ href, children }: { href: string; children: ReactNode }) {
+  const className = "transition-colors hover:text-teal-text"
+  if (href.includes("#") || href.startsWith("http")) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    )
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  )
+}
+
 export default function Footer() {
   return (
-    <footer className="bg-[var(--c-bg2)] pb-10 pt-14 text-[13px] text-[var(--c-muted)]">
-      <div className="mx-auto max-w-[1180px] px-6">
+    <footer className="border-t border-white/10 bg-[#06141a] pb-10 pt-14 text-[13px] text-ink-muted">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.3fr]">
           <div>
             <Link href="/" className="flex items-center gap-3">
@@ -31,11 +47,11 @@ export default function Footer() {
                 height={44}
                 className="h-11 w-11 rounded-md object-contain"
               />
-              <span className="font-heading text-[16px] font-bold lowercase text-[var(--c-ink)]">
-                kawie <span className="text-[var(--c-accent)]">digital</span>
+              <span className="font-heading text-[16px] font-bold lowercase text-white">
+                kawie <span className="text-teal-text">digital</span>
               </span>
             </Link>
-            <p className="mt-3.5 max-w-[34ch] font-body text-[12.5px] leading-relaxed text-[var(--c-dim)]">
+            <p className="mt-3.5 max-w-[34ch] font-body text-[12.5px] leading-relaxed text-ink-muted">
               Cyberjaya-based technology partner for custom software, the UEOS enterprise
               platform, and professional training.
             </p>
@@ -46,7 +62,7 @@ export default function Footer() {
                 alt="Ayer'Spot"
                 className="h-9 w-auto"
               />
-              <span className="font-body text-[11px] leading-snug text-[var(--c-dim)]">
+              <span className="font-body text-[11px] leading-snug text-ink-muted">
                 Training partner —<br />
                 Purple-Ayerspot@Cyber9HUB
               </span>
@@ -54,15 +70,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-3.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--c-dim)]">
+            <h4 className="mb-3.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Platform
             </h4>
             <ul className="flex flex-col gap-2">
               {platformLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="transition-colors hover:text-[var(--c-accent)]">
-                    {l.label}
-                  </Link>
+                  <FooterLink href={l.href}>{l.label}</FooterLink>
                 </li>
               ))}
               <li>
@@ -70,7 +84,7 @@ export default function Footer() {
                   href="https://ueos.kawie-digital.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[var(--c-accent)]"
+                  className="transition-colors hover:text-teal-text"
                 >
                   ueos.kawie-digital.com ↗
                 </a>
@@ -79,22 +93,20 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-3.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--c-dim)]">
+            <h4 className="mb-3.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Company
             </h4>
             <ul className="flex flex-col gap-2">
               {companyLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="transition-colors hover:text-[var(--c-accent)]">
-                    {l.label}
-                  </Link>
+                  <FooterLink href={l.href}>{l.label}</FooterLink>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-3.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--c-dim)]">
+            <h4 className="mb-3.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Contact
             </h4>
             <ul className="flex flex-col gap-2">
@@ -102,7 +114,7 @@ export default function Footer() {
                 <li key={email}>
                   <a
                     href={`mailto:${email}`}
-                    className="transition-colors hover:text-[var(--c-accent)]"
+                    className="transition-colors hover:text-teal-text"
                   >
                     {email}
                   </a>
@@ -120,11 +132,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-11 flex flex-wrap justify-between gap-4 border-t border-[var(--c-line)] pt-5 font-body text-[11.5px] text-[var(--c-dim)]">
-          <span>
-            © 2026 Kawie Digital Solutions Sdn Bhd ·{" "}
-            <span className="text-[11px]">{APP_VERSION}</span>
-          </span>
+        <div className="mt-11 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-5 font-body text-[11.5px] text-ink-muted">
+          <span>© 2026 Kawie Digital Solutions Sdn Bhd</span>
           <span className="text-right">
             Working towards ISO/IEC 27001 &amp; 27701 · Built in Cyberjaya
           </span>

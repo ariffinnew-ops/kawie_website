@@ -31,6 +31,14 @@ export const CATEGORY_COLORS: Record<string, string> = {
 
 export const CATEGORIES = Object.keys(CATEGORY_COLORS)
 
+export const SME_STARTER_CATEGORY = "SME Starter"
+
+/** The 7 operational domains — SME Starter is a bundle, not a domain. */
+export const DOMAINS = CATEGORIES.filter((c) => c !== SME_STARTER_CATEGORY)
+
+/** Filter chip order: All, highlighted SME Starter, then the 7 domains. */
+export const FILTER_CATEGORIES = ["All", SME_STARTER_CATEGORY, ...DOMAINS]
+
 const SHORT_CATEGORY: Record<string, string> = {
   "Personal Finance & Startup Accounting": "Personal Finance",
   "Documentation & Compliance": "Docs & Compliance",
@@ -382,4 +390,24 @@ export const APPS: EcosystemApp[] = [
 
 export const LIVE_APP_COUNT = APPS.filter((a) => a.status === "live").length
 export const TOTAL_APP_COUNT = APPS.length
-export const DOMAIN_COUNT = CATEGORIES.length - 1 // SME Starter is a bundle, not a domain
+export const DOMAIN_COUNT = DOMAINS.length
+
+function catalogRank(app: EcosystemApp): number {
+  if (app.category === SME_STARTER_CATEGORY) return 0
+  if (app.category === "Sales & Commercial") return 1
+  if (app.category === "Personal Finance & Startup Accounting") return 2
+  return 3
+}
+
+export function findAppBySlug(slug: string | undefined | null): EcosystemApp | undefined {
+  if (!slug) return undefined
+  return APPS.find((a) => a.slug === slug)
+}
+
+/** Filter + (for All) surface SME Starter and invoicing/financial apps first. */
+export function appsForFilter(filter: string): EcosystemApp[] {
+  const list =
+    filter === "All" ? [...APPS] : APPS.filter((a) => a.category === filter)
+  if (filter !== "All") return list
+  return list.sort((a, b) => catalogRank(a) - catalogRank(b))
+}

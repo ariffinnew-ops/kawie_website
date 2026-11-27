@@ -12,8 +12,10 @@ import {
   buildNeighborMap,
   isStarterBundleCode,
   ECOSYSTEM_NODE_BY_CODE,
+  getAppByNodeCode,
   type EcosystemNode as EcosystemNodeType,
 } from "@/lib/ecosystem-data"
+import { CATEGORY_COLORS } from "@/lib/apps-data"
 import EcosystemNode from "./ecosystem-node"
 import EcosystemLegend from "./ecosystem-legend"
 import NodeDetailPanel from "./node-detail-panel"
@@ -284,7 +286,7 @@ function ConnectorLayer({
             key={edge.id}
             d={elbowPath(from, to, hint)}
             fill="none"
-            stroke={intoCore ? "hsl(173 58% 42%)" : "hsl(195 18% 48%)"}
+            stroke={intoCore ? "#19c3b0" : "rgba(185,211,217,0.45)"}
             strokeWidth={intoCore ? 2 : 1.75}
             strokeOpacity={opacity}
             strokeLinejoin="round"
@@ -330,7 +332,7 @@ function ConnectorLayer({
   )
 }
 
-export default function EcosystemMap() {
+export default function EcosystemMap({ filterCategory = "All" }: { filterCategory?: string }) {
   const [zoom, setZoom] = useState(1)
   const [hoveredCode, setHoveredCode] = useState<string | null>(null)
   const [selectedNode, setSelectedNode] = useState<EcosystemNodeType | null>(null)
@@ -339,6 +341,15 @@ export default function EcosystemMap() {
   const neighborMap = useMemo(() => buildNeighborMap(ECOSYSTEM_NODES, SECONDARY_LINKS), [])
   const edges = useMemo(() => buildEdges(ECOSYSTEM_NODES, SECONDARY_LINKS), [])
   const nodesByCode = ECOSYSTEM_NODE_BY_CODE
+
+  const filterCodes = useMemo(() => {
+    if (!filterCategory || filterCategory === "All") return null
+    return new Set(
+      ECOSYSTEM_NODES.filter((n) => getAppByNodeCode(n.code)?.category === filterCategory).map(
+        (n) => n.code,
+      ),
+    )
+  }, [filterCategory])
 
   const activeCodes = useMemo(() => {
     if (starterOn) return new Set(STARTER_BUNDLE)
@@ -478,7 +489,7 @@ export default function EcosystemMap() {
       <div
         ref={viewportRef}
         onMouseDown={onMouseDown}
-        className={`scroll-hidden min-h-0 flex-1 overflow-auto rounded-xl border border-[var(--c-line)] bg-[var(--c-bg)]/80 ${
+        className={`scroll-hidden min-h-0 flex-1 overflow-auto rounded-[16px] border border-white/22 bg-[#06141a]/80 ${
           dragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -500,7 +511,11 @@ export default function EcosystemMap() {
               const inActive = !activeCodes || activeCodes.has(node.code)
               const highlighted = Boolean(hoveredCode) && hoveredCode === node.code && !starterOn
               const isHubMember = node.code === "A001" || node.code === "A002"
-              const dimmed = dimOthers && !inActive && !(isHubMember && hubGlow)
+              const matchesFilter = !filterCodes || filterCodes.has(node.code)
+              const dimmed =
+                !matchesFilter || (dimOthers && !inActive && !(isHubMember && hubGlow))
+              const app = getAppByNodeCode(node.code)
+              const domainColor = app ? CATEGORY_COLORS[app.category] : undefined
 
               return (
                 <EcosystemNode
@@ -510,6 +525,7 @@ export default function EcosystemMap() {
                   highlighted={highlighted}
                   hubGlow={isHubMember && hubGlow}
                   starterHighlight={starterOn && isStarterBundleCode(node.code)}
+                  domainColor={domainColor}
                   onHover={(code) => {
                     if (!starterOn) setHoveredCode(code)
                   }}

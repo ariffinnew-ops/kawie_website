@@ -2,19 +2,18 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/main/navbar'
 import Footer from '@/components/main/footer'
 import HashScroll from '@/components/home/hash-scroll'
-import HeroSection from '@/components/home/hero-section'
-import UeosBand from '@/components/home/ueos-band'
-import FlagshipsSection from '@/components/home/flagships-section'
-import EcosystemSection from '@/components/home/ecosystem-section'
-import ServicesSection from '@/components/home/services-section'
-import TrainingSection from '@/components/home/training-section'
-import IndustriesSection from '@/components/home/industries-section'
-import CtaSection from '@/components/home/cta-section'
+import Hero from '@/components/home/hero'
+import SmeFlow from '@/components/home/sme-flow'
+import SixModules from '@/components/home/six-modules'
+import TwoPaths from '@/components/home/two-paths'
+import EcosystemTeaser from '@/components/home/ecosystem-teaser'
+import BuildConsultTrain from '@/components/home/build-consult-train'
+import { CtaStrip } from '@/components/brand/cta-strip'
 
 export const metadata: Metadata = {
   title: 'Kawie Digital Solutions Sdn Bhd — UEOS Platform, Custom Software & Training',
   description:
-    'One operating system for your entire operation — the UEOS ecosystem of 25 integrated apps, custom software development, and hands-on workforce training. Cyberjaya-based, SSM-registered, PDPA-ready.',
+    'Run your business. Know your numbers. UEOS for new companies and growing SMEs — PR, PO and invoice are auto-created by the system. See where your cash stands. Kawie Digital, Cyberjaya.',
   robots: {
     index: true,
     follow: true,
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Kawie Digital Solutions Sdn Bhd',
     description:
-      'The UEOS enterprise platform and app ecosystem, custom software, IT consultancy, and professional training — from Cyberjaya.',
+      'Run your business. Know your numbers. UEOS for starters and SMEs — PR, PO and invoice auto-created, from Kawie Digital in Cyberjaya.',
     type: 'website',
     locale: 'en_MY',
     siteName: 'Kawie Digital Solutions',
@@ -39,14 +38,13 @@ export default function HomePage() {
       <Navbar />
       <HashScroll />
       <main id="main-content">
-        <HeroSection />
-        <UeosBand />
-        <FlagshipsSection />
-        <EcosystemSection />
-        <ServicesSection />
-        <TrainingSection />
-        <IndustriesSection />
-        <CtaSection />
+        <Hero />
+        <SmeFlow />
+        <SixModules />
+        <TwoPaths />
+        <EcosystemTeaser />
+        <BuildConsultTrain />
+        <CtaStrip />
       </main>
       <Footer />
     </>

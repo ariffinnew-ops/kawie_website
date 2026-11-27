@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import EcosystemPageClient from './ecosystem-page-client'
 
 export const metadata: Metadata = {
-  title: 'UEOS Ecosystem Map — Kawie Digital Solutions',
+  title: 'UEOS Ecosystem — Kawie Digital Solutions',
   description:
-    'Explore how all 25 UEOS modules connect — core platform, flagship combos, support apps, and add-ons in one interactive relationship map.',
+    'Explore all 25 UEOS modules across 7 domains — live apps, early access, and flagship combos. Book a demo for any app.',
   robots: {
     index: true,
     follow: true,
