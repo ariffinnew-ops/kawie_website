@@ -9,7 +9,6 @@ import Paths from '@/components/home/paths'
 import SmeFlow from '@/components/home/sme-flow'
 import SixModules from '@/components/home/six-modules'
 import EcosystemTeaser from '@/components/home/ecosystem-teaser'
-import PlatformOffer from '@/components/home/platform-offer'
 import BuildConsultTrain from '@/components/home/build-consult-train'
 import Industries from '@/components/home/industries'
 import BeforeAfter from '@/components/home/before-after'
@@ -52,7 +51,6 @@ export default function HomePage() {
         <SmeFlow />
         <SixModules />
         <EcosystemTeaser />
-        <PlatformOffer />
         <BuildConsultTrain />
         <Industries />
         <BeforeAfter />
