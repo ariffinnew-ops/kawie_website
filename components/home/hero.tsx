@@ -40,6 +40,8 @@ export default function Hero() {
             >
               WhatsApp us
             </a>
+          </div>
+          <div className="mt-5 w-full sm:max-w-[280px]">
             <WatchOverview />
           </div>
         </div>

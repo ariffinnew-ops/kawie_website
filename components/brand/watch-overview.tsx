@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import { Play, X } from "lucide-react"
 
 const YOUTUBE_VIDEO_ID = "ejRJRZWDu9E"
@@ -27,10 +28,26 @@ export function WatchOverview() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 font-body text-[14px] font-semibold text-teal-text underline-offset-4 transition-colors hover:text-white hover:underline"
+        aria-label="Watch overview video"
+        className="group relative block aspect-video w-full overflow-hidden rounded-[14px] border border-white/22 bg-[#06141a] text-left shadow-[0_14px_40px_-18px_rgba(25,195,176,0.5)] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-teal-bright focus-visible:ring-offset-2 focus-visible:ring-offset-[#06141a]"
       >
-        <Play size={14} fill="currentColor" aria-hidden />
-        Watch overview
+        <Image
+          src="/overview-thumb.jpg"
+          alt=""
+          fill
+          sizes="(min-width: 640px) 280px, calc(100vw - 2rem)"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+        <span className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20" aria-hidden />
+        <span
+          className="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110"
+          aria-hidden
+        >
+          <Play size={20} fill="currentColor" className="ml-0.5" />
+        </span>
+        <span className="absolute bottom-2 left-2.5 rounded-md bg-black/60 px-2 py-0.5 font-body text-[12px] font-semibold text-white">
+          Watch overview
+        </span>
       </button>
 
       {open ? (
