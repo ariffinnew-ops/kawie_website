@@ -21,12 +21,15 @@ function demoMessage(appName: string) {
 type ContactFormProps = {
   defaultService?: string
   defaultAppSlug?: string
+  defaultMessage?: string
 }
 
-export function ContactForm({ defaultService, defaultAppSlug }: ContactFormProps) {
+export function ContactForm({ defaultService, defaultAppSlug, defaultMessage }: ContactFormProps) {
   const matchedApp = findAppBySlug(defaultAppSlug)
   const [demoApp, setDemoApp] = useState<string | null>(matchedApp?.title ?? null)
-  const [message, setMessage] = useState(matchedApp ? demoMessage(matchedApp.title) : "")
+  const [message, setMessage] = useState(
+    matchedApp ? demoMessage(matchedApp.title) : (defaultMessage ?? ""),
+  )
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
