@@ -26,6 +26,17 @@ const SERVICE_SLUGS: Record<string, string> = {
   'construction-pm': 'Construction Project Management (UEOS PM)',
   'partner-pricing': 'Partner / Reseller Pricing',
   training: 'Training & Skills Development',
+  'cash-flow-demo': 'UEOS Platform Demo',
+  'pr-to-grn-asset': 'UEOS Platform Demo',
+  'construction-claim-ipc': 'Construction Project Management (UEOS PM)',
+}
+
+// Optional starter message for homepage path CTAs. Editable by the visitor.
+const SERVICE_MESSAGES: Record<string, string> = {
+  'cash-flow-demo':
+    "I'd like to see the Cash Flow demo (Quotation, Invoice, Receipt, Payment Voucher, Financial Snapshot).",
+  'pr-to-grn-asset': "I'd like a walkthrough of PR-to-GRN and Asset Tracking.",
+  'construction-claim-ipc': "I'd like to see the Claim & IPC flow.",
 }
 
 type ContactPageProps = {
@@ -35,6 +46,7 @@ type ContactPageProps = {
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const { service, app } = await searchParams
   const defaultService = service ? (SERVICE_SLUGS[service] ?? service) : undefined
+  const defaultMessage = service ? SERVICE_MESSAGES[service] : undefined
 
   return (
     <>
@@ -55,7 +67,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
         <section className="mx-auto max-w-[1180px] px-4 pb-20 sm:px-6">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_400px]">
-            <ContactForm defaultService={defaultService} defaultAppSlug={app} />
+            <ContactForm
+              defaultService={defaultService}
+              defaultAppSlug={app}
+              defaultMessage={defaultMessage}
+            />
             <ContactCards />
           </div>
         </section>

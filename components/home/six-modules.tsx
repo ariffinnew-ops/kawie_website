@@ -55,6 +55,7 @@ export default function SixModules() {
           <SectionHeading
             eyebrow="UEOS platform"
             title="Six modules. One operating picture."
+            description="Ready-to-use UEOS platform, priced by module and customisable to your operations."
           />
         </Reveal>
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">

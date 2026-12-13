@@ -4,14 +4,7 @@ import { GradientText } from "@/components/brand/gradient-text"
 import { Pill } from "@/components/brand/pill"
 import { ScreenshotFrame } from "@/components/brand/screenshot-frame"
 import { WatchOverview } from "@/components/brand/watch-overview"
-import { WHATSAPP_URL } from "@/lib/company-contact"
-import { DOMAIN_COUNT, TOTAL_APP_COUNT } from "@/lib/apps-data"
-
-const STATS = [
-  { value: `${TOTAL_APP_COUNT} apps`, label: "in the UEOS ecosystem" },
-  { value: `${DOMAIN_COUNT} domains`, label: "covering how you operate" },
-  { value: "20+ years combined experience", label: "building for operators" },
-]
+import { whatsappUrl } from "@/lib/company-contact"
 
 export default function Hero() {
   return (
@@ -25,7 +18,11 @@ export default function Hero() {
             <br />
             <GradientText>Know your numbers.</GradientText>
           </h1>
-          <p className="mt-5 max-w-[46ch] font-body text-[16.5px] leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-[52ch] font-body text-[17px] leading-relaxed text-white/90">
+            For SMEs and mid-size operations — digitalise your work, close the gaps between your
+            systems, customised to how you operate.
+          </p>
+          <p className="mt-3 max-w-[46ch] font-body text-[15.5px] leading-relaxed text-muted-foreground">
             PR, PO and invoice are auto-created by the system. See where your cash stands.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -36,33 +33,24 @@ export default function Hero() {
               Book a demo
             </Link>
             <a
-              href={WHATSAPP_URL}
+              href={whatsappUrl("Hi Kawie Digital, I'd like to know more about UEOS.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full border border-white/22 bg-white/5 px-5 py-2.5 font-body text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 hover:border-teal-bright"
             >
               WhatsApp us
             </a>
-            <WatchOverview />
           </div>
         </div>
-        <ScreenshotFrame
-          shot="launcher"
-          accent="#19c3b0"
-          sizes="(min-width: 1024px) 540px, calc(100vw - 2rem)"
-        />
+        <div className="flex min-w-0 flex-col gap-5">
+          <ScreenshotFrame
+            shot="launcher"
+            accent="#19c3b0"
+            sizes="(min-width: 1024px) 540px, calc(100vw - 2rem)"
+          />
+          <WatchOverview />
+        </div>
       </div>
-      <dl className="relative mx-auto mt-12 grid max-w-[1180px] grid-cols-1 gap-px overflow-hidden rounded-[16px] border border-white/22 bg-white/10 sm:grid-cols-3">
-        {STATS.map((stat) => (
-          <div key={stat.value} className="bg-[#081f27] px-5 py-5">
-            <dt className="sr-only">{stat.label}</dt>
-            <dd className="font-heading text-[20px] font-extrabold tracking-tight text-white sm:text-[22px]">
-              {stat.value}
-            </dd>
-            <p className="mt-1 font-body text-[12px] text-ink-muted">{stat.label}</p>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }

@@ -1,4 +1,5 @@
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/company-contact"
+import Link from "next/link"
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/company-contact"
 import { CircuitLines } from "./circuit-lines"
 
 export function CtaStrip() {
@@ -18,20 +19,20 @@ export function CtaStrip() {
             Demo available. See how UEOS fits your business.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+          <Link
+            href="/contact?service=demo"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-2.5 font-body text-[14px] font-bold text-[#0b2a40] transition-transform hover:-translate-y-0.5"
+          >
+            Book a demo
+          </Link>
           <a
-            href={WHATSAPP_URL}
+            href={whatsappUrl("Hi Kawie Digital, I'd like to book a UEOS demo.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full bg-white px-5 py-2.5 font-body text-[14px] font-bold text-[#0b2a40] transition-transform hover:-translate-y-0.5 focus-visible:ring-offset-[#1b5fb8]"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/60 bg-white/10 px-5 py-2.5 font-body text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/20"
           >
             WhatsApp {WHATSAPP_DISPLAY}
-          </a>
-          <a
-            href="/contact"
-            className="inline-flex items-center rounded-full bg-white px-5 py-2.5 font-body text-[14px] font-bold text-[#0b2a40] transition-transform hover:-translate-y-0.5 focus-visible:ring-offset-[#1b5fb8]"
-          >
-            www.kawie-digital.com / Contact
           </a>
         </div>
       </div>
