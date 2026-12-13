@@ -10,8 +10,8 @@ export default function EcosystemTeaser() {
         <Reveal>
           <SectionHeading
             eyebrow="The UEOS ecosystem"
-            title="Every system your operation needs."
-            description={`Not a bundle of disconnected tools — one platform, ${TOTAL_APP_COUNT} purpose-built apps across ${DOMAIN_COUNT} domains.`}
+            title="Expand as you grow."
+            description={`${TOTAL_APP_COUNT} apps across ${DOMAIN_COUNT} domains, on one platform. You don't adopt them on day one — start with the module you need and add more when your operation calls for it.`}
           />
         </Reveal>
         <Reveal className="mt-8 flex flex-wrap gap-2.5">
