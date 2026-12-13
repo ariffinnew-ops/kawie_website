@@ -35,7 +35,7 @@ export function WatchOverview() {
           src="/overview-thumb.jpg"
           alt=""
           fill
-          sizes="(min-width: 640px) 280px, calc(100vw - 2rem)"
+          sizes="(min-width: 1024px) 540px, calc(100vw - 2rem)"
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <span className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20" aria-hidden />

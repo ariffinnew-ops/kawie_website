@@ -41,15 +41,15 @@ export default function Hero() {
               WhatsApp us
             </a>
           </div>
-          <div className="mt-5 w-full sm:max-w-[280px]">
-            <WatchOverview />
-          </div>
         </div>
-        <ScreenshotFrame
-          shot="launcher"
-          accent="#19c3b0"
-          sizes="(min-width: 1024px) 540px, calc(100vw - 2rem)"
-        />
+        <div className="flex min-w-0 flex-col gap-5">
+          <ScreenshotFrame
+            shot="launcher"
+            accent="#19c3b0"
+            sizes="(min-width: 1024px) 540px, calc(100vw - 2rem)"
+          />
+          <WatchOverview />
+        </div>
       </div>
     </section>
   )
